@@ -76,6 +76,9 @@
                     check(crows().length === 3, "Herbal filter shows 3", crows().length);
                     click($('.chip-f[data-cat=""]'));
                     const sel = $("#c-sort");
+                    check(sel.value === "newest", "cookbook defaults to newest first", sel.value);
+                    const newest = W().CM.recipes.filter((r) => r.status !== "draft").at(-1).slug;
+                    check($("#c-ready .c-row").dataset.slug === newest, "newest recipe is on top", $("#c-ready .c-row").dataset.slug);
                     sel.value = "az";
                     sel.dispatchEvent(new Event("change", { bubbles: true }));
                     const names = $$("#c-ready .c-row").map((li) => li.dataset.slug);

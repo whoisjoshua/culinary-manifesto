@@ -44,8 +44,8 @@
             const all = CM.recipes.map((r, i) => ({ r, n: i + 1, text: searchText(r) }));
             const cats = [];
             all.forEach(({ r }) => r.category && !cats.includes(r.category) && cats.push(r.category));
-            let sort = CM.store.get("cookbook:sort", "written");
-            if (!sorters[sort]) sort = "written";
+            let sort = CM.store.get("cookbook:sort", "newest");
+            if (!sorters[sort]) sort = "newest";
             let cat = "";
 
             main.innerHTML = `
@@ -64,8 +64,8 @@
                     </label>
                     <label class="select mono"><span class="sr">Sort</span>
                         <select id="c-sort">
-                            <option value="written">As written</option>
                             <option value="newest">Newest first</option>
+                            <option value="written">As written</option>
                             <option value="az">A to Z</option>
                             <option value="category">By category</option>
                         </select>

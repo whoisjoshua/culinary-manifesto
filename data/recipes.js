@@ -1,5 +1,6 @@
 /*
- * THE MANIFESTO: recipes I've cooked. Order here = order (and numbering) on the site.
+ * THE MANIFESTO: recipes I've cooked. Order here = numbering on the site; add new ones at the end.
+ * The Cookbook lists newest first (by `added`, then by position here), so set `added` on new entries.
  *
  * Copy an entry to add a recipe. Fields:
  *   slug       url id, lowercase-with-dashes, unique (required)     -> cook.jzeng.io/#/r/<slug>
